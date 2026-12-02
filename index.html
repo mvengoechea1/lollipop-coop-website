@@ -514,6 +514,16 @@
     }
     .menu-item.featured .menu-item-desc { color: #cfc6b8; }
     .menu-item.featured .menu-badge { align-self: flex-start; }
+    .menu-item.photo-card {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      min-height: 360px; background-size: cover; background-position: center;
+    }
+    .menu-item.photo-card .menu-item-desc { color: #cfc6b8; }
+    .philly-card, .philly-card:hover {
+      background-image:
+        linear-gradient(to top, rgba(26,22,18,0.95) 25%, rgba(26,22,18,0.35) 55%, rgba(26,22,18,0) 80%),
+        url('images/philly-fries-checkered-paper.webp');
+    }
     @media (min-width: 601px) { .menu-item.featured { grid-column: span 2; } }
     .menu-badge {
       display: inline-block;
@@ -914,7 +924,7 @@
         <div class="menu-item-name">Lollipop Chicken Drums</div>
         <p class="menu-item-desc">Our whole-drumstick hero. Trimmed lollipop-style for maximum juiciness, clean eating, and bold flavor. The reason people come back.</p>
       </div>
-      <div class="menu-item">
+      <div class="menu-item photo-card philly-card" role="group" aria-label="Philly Fries: fries loaded with steak and melted cheese on checkered paper">
         <div class="menu-item-name">Philly Fries</div>
         <p class="menu-item-desc">Crispy fries loaded with seasoned steak and melted cheese. All the Philly energy, food-truck style.</p>
       </div>
