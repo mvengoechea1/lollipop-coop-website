@@ -17,7 +17,8 @@
   <meta property="og:url" content="https://thelollipopcoop.com" />
   <meta property="og:title" content="The Lollipop Coop | Lollipop Chicken Orlando" />
   <meta property="og:description" content="Not wings. Bigger. Juicier. Better. Orlando's lollipop chicken food truck serving breweries, festivals &amp; events across Central Florida." />
-  <meta property="og:image" content="https://thelollipopcoop.com/images/IMG_0973-scaled.webp" />
+  <meta property="og:image" content="https://thelollipopcoop.com/images/og-image.jpg" />
+  <meta property="og:image:alt" content="Mike of The Lollipop Coop holding a basket of sauced lollipop chicken drums" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="The Lollipop Coop" />
@@ -27,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Lollipop Coop | Lollipop Chicken Orlando" />
   <meta name="twitter:description" content="Not wings. Bigger. Juicier. Better. Orlando's lollipop chicken food truck." />
-  <meta name="twitter:image" content="https://thelollipopcoop.com/images/IMG_0973-scaled.webp" />
+  <meta name="twitter:image" content="https://thelollipopcoop.com/images/og-image.jpg" />
 
   <!-- ── GEO / LOCAL SEO ──────────────────────────────────── -->
   <meta name="geo.region" content="US-FL" />
@@ -99,7 +100,11 @@
     "name": "The Lollipop Coop",
     "description": "Orlando's lollipop chicken food truck. Serving oversized lollipop-style chicken drumsticks at breweries, festivals, and events across Central Florida.",
     "url": "https://thelollipopcoop.com",
-    "image": "https://thelollipopcoop.com/images/IMG_0973-scaled.webp",
+    "image": [
+      "https://thelollipopcoop.com/images/mike-holding-sauced-lollipop-chicken-drums.webp",
+      "https://thelollipopcoop.com/images/lollipop-chicken-drums-fresh-from-fryer.webp",
+      "https://thelollipopcoop.com/images/the-lollipop-coop-food-trailer-orlando.webp"
+    ],
     "servesCuisine": ["American", "Chicken", "Street Food"],
     "priceRange": "$$",
     "address": {
@@ -171,7 +176,7 @@
     ul { list-style: none; }
 
     /* ── NAV ───────────────────────────────────────────── */
-    nav {
+    .site-nav {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
@@ -445,6 +450,23 @@
 
     /* ── MENU ──────────────────────────────────────────── */
     #menu { background: var(--smoke); }
+    .menu-head {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(24px, 4vw, 60px); align-items: center;
+    }
+    .menu-photo {
+      position: relative; margin: 0;
+      aspect-ratio: 4/3; overflow: hidden; border-radius: var(--radius);
+    }
+    .menu-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+    .menu-photo .gallery-tag {
+      position: absolute; bottom: 12px; left: 12px;
+      background: var(--red); color: var(--white);
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 2px;
+    }
+    @media (max-width: 720px) { .menu-head { grid-template-columns: 1fr; } }
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -720,7 +742,7 @@
 <body>
 
   <!-- NAV -->
-  <nav>
+  <nav class="site-nav" aria-label="Main navigation">
     <a href="#" class="nav-logo">The Lollipop <span>Coop</span></a>
     <ul class="nav-links">
       <li><a href="#menu">Menu</a></li>
@@ -732,7 +754,7 @@
       <span></span><span></span><span></span>
     </button>
   </nav>
-  <nav class="nav-mobile-menu" id="mobileMenu">
+  <nav class="nav-mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
     <a href="#menu" class="mobile-link">Menu</a>
     <a href="#about" class="mobile-link">About</a>
     <a href="#events" class="mobile-link">Events</a>
@@ -795,10 +817,20 @@
   <!-- PHOTO GALLERY -->
   <!-- MENU -->
   <section id="menu">
-    <div class="reveal">
-      <p class="section-eyebrow">What We're Serving</p>
-      <h2 class="section-title">The Menu</h2>
-      <p class="section-body">Every item is designed to eat clean, hit hard, and stand out. No filler, no shortcuts.</p>
+    <div class="menu-head reveal">
+      <div>
+        <p class="section-eyebrow">What We're Serving</p>
+        <h2 class="section-title">The Menu</h2>
+        <p class="section-body">Every item is designed to eat clean, hit hard, and stand out. No filler, no shortcuts.</p>
+      </div>
+      <figure class="menu-photo">
+        <img
+          src="images/lollipop-chicken-drums-fresh-from-fryer.webp"
+          alt="Golden lollipop chicken drumsticks fresh out of the fryer, before they're dipped in sauce"
+          width="683" height="1024" loading="lazy" decoding="async"
+        />
+        <figcaption class="gallery-tag">Fresh out of the fryer</figcaption>
+      </figure>
     </div>
     <div class="menu-grid reveal">
       <div class="menu-item featured">
@@ -837,9 +869,9 @@
     <div class="about-visual reveal">
       <div class="about-img-frame">
         <img
-          src="images/1906C638-E4C6-4C67-9086-DF68324AC534-scaled.webp"
-          alt="Mike holding a basket of lollipop chicken drumsticks"
-          onerror="this.style.display='none'"
+          src="images/mike-holding-sauced-lollipop-chicken-drums.webp"
+          alt="Mike, co-founder of The Lollipop Coop, holding a basket of sauced lollipop chicken drums at the trailer"
+          width="768" height="1024" loading="lazy" decoding="async"
         />
       </div>
       <div class="about-accent-box">
@@ -907,8 +939,9 @@
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,60px); align-items:start; margin-bottom: 0;">
       <div style="border-radius:4px; overflow:hidden; position:relative;">
         <img
-          src="images/IMG_7725.webp"
-          alt="The Lollipop Coop red food trailer"
+          src="images/the-lollipop-coop-food-trailer-orlando.webp"
+          alt="The Lollipop Coop's red food trailer set up for evening service in Orlando"
+          width="768" height="1024" loading="lazy" decoding="async"
           style="width:100%; height:100%; object-fit:cover; display:block; border-radius:4px;"
         />
         <div style="position:absolute; bottom:14px; left:14px; background:var(--red); color:#fff; font-size:0.65rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; padding:4px 10px; border-radius:2px;">
@@ -1114,7 +1147,7 @@
 
     // Nav tint on scroll
     window.addEventListener('scroll', () => {
-      document.querySelector('nav').style.background =
+      document.querySelector('.site-nav').style.background =
         window.scrollY > 60 ? 'rgba(26,22,18,0.98)' : 'rgba(26,22,18,0.93)';
     }, { passive: true });
 
