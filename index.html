@@ -100,7 +100,9 @@
     "name": "The Lollipop Coop",
     "description": "Orlando's lollipop chicken food truck. Serving oversized lollipop-style chicken drumsticks at breweries, festivals, and events across Central Florida.",
     "url": "https://thelollipopcoop.com",
+    "logo": "https://thelollipopcoop.com/images/logo.png",
     "image": [
+      "https://thelollipopcoop.com/images/sauced-lollipop-chicken-drums-closeup.webp",
       "https://thelollipopcoop.com/images/mike-holding-sauced-lollipop-chicken-drums.webp",
       "https://thelollipopcoop.com/images/lollipop-chicken-drums-fresh-from-fryer.webp",
       "https://thelollipopcoop.com/images/the-lollipop-coop-food-trailer-orlando.webp"
@@ -198,6 +200,7 @@
       color: var(--gold);
     }
     .nav-logo span { color: var(--cream); }
+    .nav-logo-img { height: 56px; width: auto; display: block; }
     .nav-links { display: flex; gap: 36px; align-items: center; }
     .nav-links a {
       font-size: 0.8rem;
@@ -285,7 +288,7 @@
       pointer-events: none;
     }
     .hero::after {
-      content: 'L';
+      content: none;
       position: absolute; right: -2%; top: 50%;
       transform: translateY(-55%);
       font-family: var(--font-display);
@@ -294,6 +297,20 @@
       line-height: 1; pointer-events: none; user-select: none;
     }
     .hero-inner { max-width: 680px; position: relative; z-index: 2; }
+    .hero {
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(32px, 5vw, 80px);
+    }
+    .hero-photo {
+      position: relative; z-index: 2; margin: 0;
+      border-radius: var(--radius); overflow: hidden;
+      aspect-ratio: 4/5; max-height: 640px; justify-self: end; width: 100%;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-photo { aspect-ratio: 4/3; justify-self: stretch; }
+    }
     .hero-eyebrow {
       font-size: 0.72rem; font-weight: 600;
       letter-spacing: 0.2em; text-transform: uppercase;
@@ -346,7 +363,7 @@
       border-top: 1px solid rgba(255,255,255,0.07);
       flex-wrap: wrap;
     }
-    .hero-badge { display: flex; flex-direction: column; gap: 2px; }
+    .hero-badge { display: flex; flex-direction: column; gap: 2px; max-width: 170px; }
     .hero-badge-num {
       font-family: var(--font-display);
       font-size: 2.2rem; color: var(--gold); line-height: 1;
@@ -744,7 +761,7 @@
 
   <!-- NAV -->
   <nav class="site-nav" aria-label="Main navigation">
-    <a href="#" class="nav-logo">The Lollipop <span>Coop</span></a>
+    <a href="/" class="nav-logo"><img src="/images/logo-nav.webp" alt="The Lollipop Coop" width="55" height="56" class="nav-logo-img" /></a>
     <ul class="nav-links">
       <li><a href="#menu">Menu</a></li>
       <li><a href="#about">About</a></li>
@@ -781,19 +798,26 @@
       </div>
       <div class="hero-badges">
         <div class="hero-badge">
-          <span class="hero-badge-num">6+</span>
-          <span class="hero-badge-label">Menu Items</span>
+          <span class="hero-badge-num">Only</span>
+          <span class="hero-badge-label">Lollipop chicken truck in Orlando</span>
         </div>
         <div class="hero-badge">
-          <span class="hero-badge-num">ORL</span>
-          <span class="hero-badge-label">Orlando Based</span>
+          <span class="hero-badge-num">40 Mi</span>
+          <span class="hero-badge-label">Service area from Orlando</span>
         </div>
         <div class="hero-badge">
-          <span class="hero-badge-num">🔥</span>
-          <span class="hero-badge-label">Event Ready</span>
+          <span class="hero-badge-num">Insured</span>
+          <span class="hero-badge-label">COI on request</span>
         </div>
       </div>
     </div>
+    <figure class="hero-photo">
+      <img
+        src="images/sauced-lollipop-chicken-drums-closeup.webp"
+        alt="Two lollipop chicken drums dipped in glossy sauce, with the clean bone handles showing"
+        width="768" height="834" fetchpriority="high" decoding="async"
+      />
+    </figure>
   </section>
 
   <!-- MARQUEE -->
