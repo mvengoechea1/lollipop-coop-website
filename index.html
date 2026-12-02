@@ -498,7 +498,22 @@
       transition: background 0.2s, border-color 0.2s;
     }
     .menu-item:hover { background: #332b20; border-top-color: var(--red); }
-    .menu-item.featured { border-top-color: var(--red); background: #2e2015; }
+    .menu-item.featured {
+      border-top-color: var(--red);
+      background:
+        linear-gradient(to top, rgba(26,22,18,0.95) 22%, rgba(26,22,18,0.4) 50%, rgba(26,22,18,0) 80%),
+        url('images/sauced-lollipop-chicken-drums-closeup.webp') center 40% / cover;
+      min-height: 360px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .menu-item.featured:hover {
+      background:
+        linear-gradient(to top, rgba(26,22,18,0.95) 22%, rgba(26,22,18,0.3) 50%, rgba(26,22,18,0) 80%),
+        url('images/sauced-lollipop-chicken-drums-closeup.webp') center 40% / cover;
+    }
+    .menu-item.featured .menu-item-desc { color: #cfc6b8; }
+    .menu-item.featured .menu-badge { align-self: flex-start; }
+    @media (min-width: 601px) { .menu-item.featured { grid-column: span 2; } }
     .menu-badge {
       display: inline-block;
       font-size: 0.62rem; font-weight: 700;
@@ -893,7 +908,7 @@
       </figure>
     </div>
     <div class="menu-grid reveal">
-      <div class="menu-item featured">
+      <div class="menu-item featured" role="group" aria-label="Lollipop Chicken Drums, shown dipped in a glossy buffalo-style sauce">
         <span class="menu-badge">Signature</span>
         <div class="menu-item-name">Lollipop Chicken Drums</div>
         <p class="menu-item-desc">Our whole-drumstick hero. Trimmed lollipop-style for maximum juiciness, clean eating, and bold flavor. The reason people come back.</p>
