@@ -655,6 +655,13 @@
       padding: 20px; text-align: center; color: var(--red); font-weight: 600;
     }
     .form-success.show { display: block; }
+    .form-error {
+      display: none; margin-top: 14px; padding: 14px 16px;
+      background: rgba(200,35,26,0.1); border: 1px solid var(--red);
+      border-radius: var(--radius); color: var(--cream);
+      font-size: 0.88rem; text-align: center;
+    }
+    .form-error.show { display: block; }
     .honeypot { display: none !important; visibility: hidden !important; }
     .form-privacy {
       font-size: 0.72rem; color: var(--muted);
@@ -1058,6 +1065,7 @@
         <button type="button" class="form-submit" id="submitBtn" onclick="handleFormSubmit()">
           Send Message
         </button>
+        <p class="form-error" id="formError" role="alert"></p>
         <p class="form-privacy">Your info is never shared or sold. No spam, ever.</p>
       </div>
     </div>
@@ -1118,10 +1126,11 @@
       const firstName = document.getElementById('firstName').value.trim();
       const email     = document.getElementById('email').value.trim();
       if (!firstName || !email || !email.includes('@')) {
-        alert('Please fill in your name and a valid email address.');
+        showError('Please fill in your first name and a valid email address.');
         return;
       }
 
+      document.getElementById('formError').classList.remove('show');
       const btn = document.getElementById('submitBtn');
       btn.textContent = 'Sending…';
       btn.disabled = true;
@@ -1145,13 +1154,20 @@
       .then(res => {
         if (res.ok) { showSuccess(); }
         else {
-          btn.textContent = 'Send Message';
-          btn.disabled = false;
-          alert('Something went wrong — please DM us on Instagram @the_lollipop_coop.');
+          showError('Something went wrong on our end. Please try again, or DM us on Instagram @the_lollipop_coop.');
         }
       })
-      .catch(() => showSuccess()); // shows success in local preview before Formspree is wired
+      .catch(() => showError('We couldn\u2019t send your message. Please check your connection and try again, or DM us on Instagram @the_lollipop_coop.'));
 
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('formError');
+      box.textContent = msg;
+      box.classList.add('show');
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = 'Send Message';
+      btn.disabled = false;
     }
 
     function showSuccess() {
