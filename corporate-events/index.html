@@ -772,6 +772,19 @@
     .rf-note { font-size: 0.85rem; color: var(--muted); }
     .rf-note a { color: var(--gold); }
     @media (max-width: 820px) { .rf-band { grid-template-columns: 1fr; } }
+    .photo-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      padding-top: 0; padding-bottom: clamp(40px, 6vw, 80px);
+    }
+    .photo-strip figure { margin: 0; position: relative; aspect-ratio: 3/4; overflow: hidden; border-radius: var(--radius); background: var(--ash); }
+    .photo-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-strip figcaption {
+      position: absolute; bottom: 10px; left: 10px;
+      background: var(--red); color: var(--white);
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 2px;
+    }
+    @media (max-width: 720px) { .photo-strip { grid-template-columns: 1fr 1fr; } }
     .corp-cta { text-align: center; background: var(--charcoal); }
     .corp-cta .section-body { margin: 0 auto 32px; }
     @media (max-width: 820px) {
@@ -848,6 +861,26 @@
         <p class="event-card-desc">We carry liability insurance and can send a certificate of insurance (COI) to your facilities or property team before the event.</p>
       </div>
     </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section class="photo-strip corp-why" aria-label="Photos of The Lollipop Coop">
+    <figure>
+      <img src="/images/customers-lined-up-at-the-lollipop-coop-trailer.webp" alt="Customers lined up and ordering at The Lollipop Coop's red trailer" width="360" height="418" loading="lazy" decoding="async" />
+      <figcaption>Real line, real event</figcaption>
+    </figure>
+    <figure>
+      <img src="/images/sauced-lollipop-chicken-drums-checkered-basket.webp" alt="A checkered basket of sauced lollipop chicken drums" width="724" height="905" loading="lazy" decoding="async" />
+      <figcaption>Sauced to order</figcaption>
+    </figure>
+    <figure>
+      <img src="/images/lollipop-chicken-drums-fresh-from-fryer.webp" alt="Golden lollipop chicken drums fresh out of the fryer" width="900" height="1350" loading="lazy" decoding="async" />
+      <figcaption>Fresh out of the fryer</figcaption>
+    </figure>
+    <figure>
+      <img src="/images/philly-fries-checkered-paper.webp" alt="Philly Fries loaded with steak and melted cheese on checkered paper" width="768" height="1024" loading="lazy" decoding="async" />
+      <figcaption>Philly Fries</figcaption>
+    </figure>
   </section>
 
   <div class="divider"></div>
