@@ -1043,14 +1043,17 @@
     <!-- Trailer photo + event cards side by side -->
     <div class="events-layout">
       <div style="border-radius:4px; overflow:hidden; position:relative;">
-        <img
-          src="images/the-lollipop-coop-food-trailer-orlando.webp"
-          alt="The Lollipop Coop's red food trailer set up for evening service in Orlando"
-          width="768" height="1024" loading="lazy" decoding="async"
+        <video
+          class="loop-video"
+          src="video/mike-first-bite-rock-pit-brewing.mp4"
+          poster="images/mike-first-bite-rock-pit-brewing-poster.webp"
+          autoplay muted loop playsinline preload="metadata"
+          width="720" height="1000"
+          aria-label="Mike takes a big bite of a sauced lollipop chicken drum at Rock Pit Brewing and leans back, clearly enjoying it"
           style="width:100%; height:100%; object-fit:cover; display:block; border-radius:4px;"
-        />
+        ></video>
         <div style="position:absolute; bottom:14px; left:14px; background:var(--red); color:#fff; font-size:0.65rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; padding:4px 10px; border-radius:2px;">
-          The Coop on Wheels
+          Taproom tested at Rock Pit Brewing
         </div>
       </div>
       <div class="events-cards reveal">
@@ -1325,6 +1328,11 @@
       const sel = document.getElementById('eventType');
       if (ev && sel && sel.querySelector('option[value="' + ev + '"]')) sel.value = ev;
     })();
+
+    // Respect "reduce motion": show the still poster instead of the looping video
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.loop-video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+    }
 
     function showSuccess() {
       document.getElementById('contactForm').style.display = 'none';
