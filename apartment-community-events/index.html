@@ -51,23 +51,67 @@
   </script>
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {"@type": "Question", "name": "What's a good food truck for an apartment community event in Orlando?",
-       "acceptedAnswer": {"@type": "Answer", "text": "The Lollipop Coop is Orlando's only lollipop chicken food truck. We serve oversized lollipop-style chicken drumsticks, fried and dipped in classic sauces like buffalo, mango habanero, hot honey, and teriyaki, plus sides like Philly Fries and Colombian empanadas. It gives residents something different to come out for."}},
-      {"@type": "Question", "name": "How do residents pay?",
-       "acceptedAnswer": {"@type": "Answer", "text": "Residents order and pay for their own food directly at our window."}},
-      {"@type": "Question", "name": "Do you need power or hookups?",
-       "acceptedAnswer": {"@type": "Answer", "text": "No. Our trailer runs on its own power. We just need a spot to park, like a parking area near the clubhouse or pool."}},
-      {"@type": "Question", "name": "Can you provide a certificate of insurance for our property?",
-       "acceptedAnswer": {"@type": "Answer", "text": "Yes. We carry liability insurance and can send a certificate of insurance (COI) to your property management team before the event."}},
-      {"@type": "Question", "name": "How far do you travel?",
-       "acceptedAnswer": {"@type": "Answer", "text": "We're based in Orlando and serve apartment communities within about 40 miles, across the greater Central Florida area."}},
-      {"@type": "Question", "name": "How do we book?",
-       "acceptedAnswer": {"@type": "Answer", "text": "Send us your date, community, and where the trailer can park through the booking form at thelollipopcoop.com, and we'll get back to you within 24 hours."}}
-    ]
-  }
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What's a good food truck for an apartment community event in Orlando?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Lollipop Coop is Orlando's only lollipop chicken food truck. We serve oversized lollipop-style chicken drumsticks, fried and dipped in classic sauces like buffalo, mango habanero, hot honey, and teriyaki, plus sides like Philly Fries and Colombian empanadas. It gives residents something different to come out for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do residents pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Residents order and pay for their own food directly at our window."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you need power or hookups?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Our trailer runs on its own power. We just need a spot to park, like a parking area near the clubhouse or pool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you provide a certificate of insurance for our property?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We carry liability insurance and can send a certificate of insurance (COI) to your property management team before the event."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How far do you travel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We're based in Orlando and serve apartment communities within about 40 miles, across the greater Central Florida area."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we book you through RosterFlip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We manage our bookings on RosterFlip (rosterflip.com), and it's the easiest way to schedule us on a regular basis. For a one-time event, our booking form works too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we book?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Send us your date, community, and where the trailer can park through the booking form at thelollipopcoop.com, and we'll get back to you within 24 hours."
+      }
+    }
+  ]
+}
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -720,6 +764,15 @@
       padding: 12px 18px; border-radius: var(--radius);
       font-size: 0.9rem; font-weight: 600; color: var(--cream);
     }
+    .rf-band {
+      background: var(--smoke);
+      display: grid; grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(24px, 5vw, 80px); align-items: center;
+    }
+    .rf-actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+    .rf-note { font-size: 0.85rem; color: var(--muted); }
+    .rf-note a { color: var(--gold); }
+    @media (max-width: 820px) { .rf-band { grid-template-columns: 1fr; } }
     .corp-cta { text-align: center; background: var(--charcoal); }
     .corp-cta .section-body { margin: 0 auto 32px; }
     @media (max-width: 820px) {
@@ -834,6 +887,21 @@
 
   <div class="divider"></div>
 
+  <!-- ROSTERFLIP -->
+  <section class="rf-band">
+    <div>
+      <p class="section-eyebrow">Regular Food Truck Nights</p>
+      <h2 class="section-title">Book Us on RosterFlip</h2>
+      <p class="section-body">We manage our bookings through RosterFlip, a scheduling app built for food trucks and the communities that host them. If you want food trucks on a regular schedule, set up your community on RosterFlip, post your open dates, and book The Lollipop Coop along with the other trucks you work with, all from one calendar.</p>
+    </div>
+    <div class="rf-actions">
+      <a href="https://rosterflip.com/?utm_source=lollipopcoop&utm_medium=website&utm_campaign=apartments" class="btn-primary" target="_blank" rel="noopener">Get Started on RosterFlip</a>
+      <p class="rf-note">Just one event? <a href="/?event=apartment#contact">Request a date</a> and we'll reply within 24 hours.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
   <!-- EVENT TYPES -->
   <section class="corp-types">
     <p class="section-eyebrow">Great For</p>
@@ -875,6 +943,10 @@
       <div class="faq-item">
         <h3 class="faq-q">How far do you travel?</h3>
         <p class="faq-a">We're based in Orlando and serve apartment communities within about 40 miles, across the greater Central Florida area.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Can we book you through RosterFlip?</h3>
+        <p class="faq-a">Yes. We manage our bookings on <a href="https://rosterflip.com/?utm_source=lollipopcoop&utm_medium=website&utm_campaign=apartments" target="_blank" rel="noopener" style="color:var(--gold);">RosterFlip</a>, and it's the easiest way to schedule us on a regular basis. For a one-time event, our booking form works too.</p>
       </div>
       <div class="faq-item">
         <h3 class="faq-q">How do we book?</h3>
