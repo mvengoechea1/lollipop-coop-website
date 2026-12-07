@@ -111,7 +111,6 @@
       "https://www.thelollipopcoop.com/images/the-lollipop-coop-food-trailer-orlando.webp"
     ],
     "servesCuisine": ["American", "Chicken", "Street Food"],
-    "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Orlando",
@@ -128,7 +127,8 @@
       "geoRadius": "64000"
     },
     "sameAs": [
-      "https://www.instagram.com/the_lollipop_coop/"
+      "https://www.instagram.com/the_lollipop_coop/",
+      "https://www.tiktok.com/@the_lollipop_coop"
     ],
     "menu": "https://www.thelollipopcoop.com/#menu",
     "hasMap": "https://maps.google.com/?q=Orlando,FL",
@@ -320,6 +320,7 @@
       color: var(--gold); margin-bottom: 20px;
       display: flex; align-items: center; gap: 10px;
     }
+    .hero-headline .hero-eyebrow { font-family: var(--font-body); line-height: 1.4; }
     .hero-eyebrow::before {
       content: ''; display: block;
       width: 32px; height: 1px; background: var(--gold);
@@ -821,6 +822,7 @@
 <body>
 
   <!-- NAV -->
+  <header>
   <nav class="site-nav" aria-label="Main navigation">
     <a href="/" class="nav-logo"><img src="/images/logo-nav.webp" alt="The Lollipop Coop" width="55" height="56" class="nav-logo-img" /></a>
     <ul class="nav-links">
@@ -842,12 +844,15 @@
     <a href="https://www.instagram.com/the_lollipop_coop/" target="_blank" rel="noopener" class="mobile-link">Instagram</a>
     <a href="#contact" class="nav-mobile-cta mobile-link">Book Us</a>
   </nav>
+  </header>
+
+  <main>
 
   <!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-inner">
-      <p class="hero-eyebrow">Serving Central Florida</p>
       <h1 class="hero-headline">
+        <span class="hero-eyebrow">Orlando's Lollipop Chicken Food Truck</span>
         Not Wings.<br>
         <em>Better.</em>
       </h1>
@@ -1223,6 +1228,8 @@
   </section>
 
   <!-- FOOTER -->
+  </main>
+
   <footer>
     <div class="footer-top">
       <div class="footer-logo">The Lollipop <span>Coop</span></div>
