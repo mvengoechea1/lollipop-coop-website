@@ -1,10 +1,64 @@
 {
   "redirects": [
-    { "source": "/(about|about-us|our-story|story)/?", "destination": "/#about", "permanent": true },
-    { "source": "/(contact|contact-us|book|book-us|booking|book-now|hire-us|catering)/?", "destination": "/#contact", "permanent": true },
-    { "source": "/(events|event|services)/?", "destination": "/#events", "permanent": true },
-    { "source": "/(faq|faqs)/?", "destination": "/#faq", "permanent": true },
-    { "source": "/(our-menu|food)/?", "destination": "/menu/", "permanent": true },
-    { "source": "/(home|gallery|photos|blog|feed)/?", "destination": "/", "permanent": true }
+    {
+      "source": "/:slug(about|about-us|our-story|story)",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(about|about-us|our-story|story)/",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(contact|contact-us|book|book-us|booking|book-now|hire-us|catering)",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(contact|contact-us|book|book-us|booking|book-now|hire-us|catering)/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(events|event|services)",
+      "destination": "/#events",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(events|event|services)/",
+      "destination": "/#events",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(faq|faqs)",
+      "destination": "/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(faq|faqs)/",
+      "destination": "/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(our-menu|food)",
+      "destination": "/menu/",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(our-menu|food)/",
+      "destination": "/menu/",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(home|gallery|photos|blog|feed)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(home|gallery|photos|blog|feed)/",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }
