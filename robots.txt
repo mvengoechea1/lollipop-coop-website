@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thelollipopcoop.com/sitemap.xml
+Sitemap: https://www.thelollipopcoop.com/sitemap.xml
