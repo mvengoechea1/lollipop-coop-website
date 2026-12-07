@@ -79,7 +79,7 @@
       "name": "What areas do you serve?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We're based in Orlando and serve events within about 40 miles, across the greater Central Florida area."
+        "text": "We're based on the Orlando–Kissimmee line and serve events within about 40 miles, including Orlando, Kissimmee and the greater Central Florida area."
       }
     },
     {
@@ -117,15 +117,19 @@
       "addressRegion": "FL",
       "addressCountry": "US"
     },
-    "areaServed": {
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@type": "GeoCoordinates",
-        "latitude": 28.5383,
-        "longitude": -81.3792
+    "areaServed": [
+      {
+        "@type": "GeoCircle",
+        "geoMidpoint": {
+          "@type": "GeoCoordinates",
+          "latitude": 28.5383,
+          "longitude": -81.3792
+        },
+        "geoRadius": "64000"
       },
-      "geoRadius": "64000"
-    },
+      { "@type": "City", "name": "Orlando, FL" },
+      { "@type": "City", "name": "Kissimmee, FL" }
+    ],
     "sameAs": [
       "https://www.instagram.com/the_lollipop_coop/",
       "https://www.tiktok.com/@the_lollipop_coop",
@@ -139,6 +143,19 @@
       "url": "https://www.thelollipopcoop.com/#contact"
     }
   }
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "First bite of lollipop chicken at Rock Pit Brewing",
+  "description": "Mike of The Lollipop Coop picks up a sauced lollipop chicken drum, takes a bite and savors it at Rock Pit Brewing.",
+  "thumbnailUrl": "https://www.thelollipopcoop.com/images/mike-first-bite-rock-pit-brewing-poster.webp",
+  "contentUrl": "https://www.thelollipopcoop.com/video/mike-first-bite-rock-pit-brewing.mp4",
+  "uploadDate": "2026-12-02",
+  "duration": "PT6S"
+}
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -840,6 +857,9 @@
     <a href="#menu" class="mobile-link">Menu</a>
     <a href="#about" class="mobile-link">About</a>
     <a href="#events" class="mobile-link">Events</a>
+    <a href="/menu/" class="mobile-link">Full Menu</a>
+    <a href="/lollipop-chicken/" class="mobile-link">What Is Lollipop Chicken?</a>
+    <a href="/breweries/" class="mobile-link">Breweries</a>
     <a href="/corporate-events/" class="mobile-link">Corporate Events</a>
     <a href="/apartment-community-events/" class="mobile-link">Apartment Communities</a>
     <a href="https://www.instagram.com/the_lollipop_coop/" target="_blank" rel="noopener" class="mobile-link">Instagram</a>
@@ -959,7 +979,7 @@
         <p class="menu-item-desc">Crispy fries and rotating sides available at select events. Ask us what's fresh today.</p>
       </div>
     </div>
-    <p class="menu-note">Menu items and offerings may vary by event. Follow us on Instagram for real-time updates.</p>
+    <p class="menu-note">Menu items and offerings may vary by event. Follow us on Instagram for real-time updates. <a href="/menu/" style="color:var(--gold);">See the full menu &rarr;</a></p>
   </section>
 
   <div class="divider"></div>
@@ -1067,7 +1087,7 @@
       <div class="event-card">
         <div class="event-card-icon">🍺</div>
         <div class="event-card-title">Breweries &amp; Taprooms</div>
-        <p class="event-card-desc">Regular slots available. Great food drives drink sales. We know how brewery events work and show up ready.</p>
+        <p class="event-card-desc">Regular slots available. Great food drives drink sales. We know how brewery events work and show up ready. <a href="/breweries/" style="color:var(--gold);">Breweries &rarr;</a></p>
       </div>
       <div class="event-card">
         <div class="event-card-icon">🎪</div>
@@ -1106,7 +1126,7 @@
     <div class="faq-grid reveal">
       <div class="faq-item">
         <h3 class="faq-q">What is lollipop chicken?</h3>
-        <p class="faq-a">Lollipop chicken is a whole chicken drumstick trimmed so the meat is pushed to the top and the clean bone works as a handle. It&#x27;s a bigger, meatier bite than a wing. We fry each drum and dip it in the sauce of your choice: classics like buffalo, mango habanero, hot honey, and teriyaki.</p>
+        <p class="faq-a">Lollipop chicken is a whole chicken drumstick trimmed so the meat is pushed to the top and the clean bone works as a handle. It&#x27;s a bigger, meatier bite than a wing. We fry each drum and dip it in the sauce of your choice: classics like buffalo, mango habanero, hot honey, and teriyaki. <a href="/lollipop-chicken/" style="color:var(--gold);">More on lollipop chicken &rarr;</a></p>
       </div>
       <div class="faq-item">
         <h3 class="faq-q">Where can I find The Lollipop Coop food truck in Orlando?</h3>
@@ -1122,7 +1142,7 @@
       </div>
       <div class="faq-item">
         <h3 class="faq-q">What areas do you serve?</h3>
-        <p class="faq-a">We&#x27;re based in Orlando and serve events within about 40 miles, across the greater Central Florida area.</p>
+        <p class="faq-a">We&#x27;re based on the Orlando–Kissimmee line and serve events within about 40 miles, including Orlando, Kissimmee and the greater Central Florida area.</p>
       </div>
       <div class="faq-item">
         <h3 class="faq-q">What else is on the menu?</h3>
@@ -1210,9 +1230,38 @@
             <option value="other">Other / Just a question</option>
           </select>
         </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="eventDate">Event date</label>
+            <input type="date" id="eventDate" name="eventDate" />
+          </div>
+          <div class="form-group">
+            <label for="headcount">Expected guests</label>
+            <input type="number" id="headcount" name="headcount" min="1" step="1" placeholder="e.g. 75" inputmode="numeric" />
+          </div>
+        </div>
         <div class="form-group">
-          <label for="message">Tell us about your event</label>
-          <textarea id="message" name="message" placeholder="Date, location, expected attendance, any other details…"></textarea>
+          <label for="eventLocation">Event location</label>
+          <input type="text" id="eventLocation" name="eventLocation" placeholder="Venue or community, city" />
+        </div>
+        <div class="form-group">
+          <label for="heardFrom">How did you hear about us?</label>
+          <select id="heardFrom" name="heardFrom">
+            <option value="" selected>Choose one (optional)…</option>
+            <option value="google">Google search</option>
+            <option value="ai-assistant">ChatGPT, Claude, Gemini or another AI assistant</option>
+            <option value="instagram">Instagram</option>
+            <option value="tiktok">TikTok</option>
+            <option value="yelp">Yelp</option>
+            <option value="rosterflip">RosterFlip</option>
+            <option value="saw-truck">Saw the truck at an event</option>
+            <option value="referral">A friend, venue or coworker</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Anything else we should know?</label>
+          <textarea id="message" name="message" placeholder="Times, setup spot, payment style, questions…"></textarea>
         </div>
         <!-- Honeypot: hidden from humans, bots fill it, submission is silently discarded -->
         <div class="honeypot" aria-hidden="true">
@@ -1238,6 +1287,9 @@
         <a href="#menu">Menu</a>
         <a href="#about">About</a>
         <a href="#events">Events</a>
+        <a href="/menu/">Full Menu</a>
+        <a href="/lollipop-chicken/">Lollipop Chicken</a>
+        <a href="/breweries/">Breweries</a>
         <a href="/corporate-events/">Corporate Events</a>
         <a href="/apartment-community-events/">Apartment Communities</a>
         <a href="#contact">Book Us</a>
@@ -1309,7 +1361,14 @@
           lastName:  document.getElementById('lastName').value.trim(),
           email,
           eventType: document.getElementById('eventType').value,
-          message:   document.getElementById('message').value.trim()
+          message:   document.getElementById('message').value.trim(),
+          eventDate:     document.getElementById('eventDate').value,
+          headcount:     document.getElementById('headcount').value,
+          eventLocation: document.getElementById('eventLocation').value.trim(),
+          heardFrom:     document.getElementById('heardFrom').value,
+          firstReferrer: firstTouch.ref,
+          firstLanding:  firstTouch.land,
+          utmSource:     firstTouch.utm
         })
       })
       .then(res => {
@@ -1330,6 +1389,23 @@
       btn.textContent = 'Send Message';
       btn.disabled = false;
     }
+
+    // First-touch attribution: where this visitor came from (kept for this browser tab only)
+    const firstTouch = (function () {
+      const blank = { ref: '', land: '', utm: '' };
+      try {
+        const saved = sessionStorage.getItem('lc_first_touch');
+        if (saved) return JSON.parse(saved);
+        const params = new URLSearchParams(window.location.search);
+        const ft = {
+          ref: document.referrer ? new URL(document.referrer).hostname : '',
+          land: window.location.pathname,
+          utm: params.get('utm_source') || ''
+        };
+        sessionStorage.setItem('lc_first_touch', JSON.stringify(ft));
+        return ft;
+      } catch (e) { return blank; }
+    })();
 
     // Pre-select event type from links like /?event=corporate#contact
     (function () {

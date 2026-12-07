@@ -801,7 +801,7 @@
   <nav class="site-nav" aria-label="Main navigation">
     <a href="/" class="nav-logo"><img src="/images/logo-nav.webp" alt="The Lollipop Coop" width="55" height="56" class="nav-logo-img" /></a>
     <ul class="nav-links">
-      <li><a href="/#menu">Menu</a></li>
+      <li><a href="/menu/">Menu</a></li>
       <li><a href="/#about">About</a></li>
       <li><a href="/apartment-community-events/">Apartments</a></li>
       <li><a href="/?event=apartment#contact" class="nav-cta">Book Us</a></li>
@@ -811,8 +811,10 @@
     </button>
   </nav>
   <nav class="nav-mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-    <a href="/#menu" class="mobile-link">Menu</a>
     <a href="/#about" class="mobile-link">About</a>
+    <a href="/menu/" class="mobile-link">Menu</a>
+    <a href="/lollipop-chicken/" class="mobile-link">What Is Lollipop Chicken?</a>
+    <a href="/breweries/" class="mobile-link">Breweries</a>
     <a href="/corporate-events/" class="mobile-link">Corporate Events</a>
     <a href="/apartment-community-events/" class="mobile-link">Apartment Communities</a>
     <a href="https://www.instagram.com/the_lollipop_coop/" target="_blank" rel="noopener" class="mobile-link">Instagram</a>
@@ -832,7 +834,7 @@
       </p>
       <div class="hero-actions">
         <a href="/?event=apartment#contact" class="btn-primary">Request a Date</a>
-        <a href="/#menu" class="btn-secondary">See the Menu</a>
+        <a href="/menu/" class="btn-secondary">See the Menu</a>
       </div>
     </div>
     <div class="corp-hero-photo">
@@ -1005,7 +1007,9 @@
     <div class="footer-top">
       <div class="footer-logo">The Lollipop <span>Coop</span></div>
       <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="/#menu">Menu</a>
+        <a href="/menu/">Menu</a>
+        <a href="/lollipop-chicken/">Lollipop Chicken</a>
+        <a href="/breweries/">Breweries</a>
         <a href="/#about">About</a>
         <a href="/corporate-events/">Corporate Events</a>
         <a href="/apartment-community-events/">Apartment Communities</a>
@@ -1033,6 +1037,17 @@
         hamburger.setAttribute('aria-expanded', 'false');
       });
     });
+    // First-touch attribution, read by the booking form on the home page
+    try {
+      if (!sessionStorage.getItem('lc_first_touch')) {
+        const params = new URLSearchParams(window.location.search);
+        sessionStorage.setItem('lc_first_touch', JSON.stringify({
+          ref: document.referrer ? new URL(document.referrer).hostname : '',
+          land: window.location.pathname,
+          utm: params.get('utm_source') || ''
+        }));
+      }
+    } catch (e) {}
   </script>
 </body>
 </html>
